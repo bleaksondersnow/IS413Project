@@ -77,8 +77,8 @@ private final Interpreter interpreter;
                 if(intensity(pixel) > THRESHOLD) {
                     left = Math.min(left,x);
                     right = Math.min(right,x);
-                    top = Math.min(top,x);
-                    bottom = Math.min(bottom,x);
+                    top = Math.min(top,y);
+                    bottom = Math.min(bottom,y);
                     
                 }
             }
@@ -95,10 +95,10 @@ private final Interpreter interpreter;
                 right - left + 1,
                 bottom - top + 1
         );
-
-        float scale = 20.0f / Math.max(
-                cropped.getWidth(),
-                cropped.getHeight()
+        //using the constants for the scale calculation
+        float scale = (float) DIGIT_SIZE / Math.max(
+        cropped.getWidth(),
+        cropped.getHeight()
         );
 
         int width = Math.max(1,
@@ -109,18 +109,18 @@ private final Interpreter interpreter;
 
         Bitmap resized = Bitmap.createScaledBitmap(
                 cropped, width, height, true);
-
+        //using constants so the code will run app kept breaking T-T
         Bitmap result = Bitmap.createBitmap(
-                28, 28, Bitmap.Config.ARGB_8888);
+        WIDTH, HEIGHT, Bitmap.Config.ARGB_8888);
 
         Canvas canvas = new Canvas(result);
 
         canvas.drawColor(Color.WHITE);
-
+        //you guessed it constants
         canvas.drawBitmap(
                 resized,
-                (28 - width) / 2.0f,
-                (28 - height) / 2.0f,
+                (WIDTH - width) / 2.0f,
+                (HEIGHT - height) / 2.0f,
                 new Paint(Paint.FILTER_BITMAP_FLAG)
         );
 
