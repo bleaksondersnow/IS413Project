@@ -19,8 +19,16 @@ import java.nio.MappedByteBuffer;
 import java.nio.channels.FileChannel;
 
 public class mnistClass {
+    //replacing numbers with constants
+    private static final int WIDTH = 28;
+private static final int HEIGHT = 28;
+private static final int DIGIT_SIZE = 20;
+private static final int NUM_CLASSES = 10;
+private static final int THRESHOLD = 30;
+private static final int FLOAT_SIZE = 4;
 
-    private Interpreter interpreter;
+private final Interpreter interpreter;
+
 
     public mnistClass(Context context) throws IOException {
         interpreter = new Interpreter(
@@ -47,21 +55,31 @@ public class mnistClass {
     }
 
     private Bitmap prepareImage(Bitmap bitmap) {
+//switched getpixel so that its not individually calling for each pixel
+        int imageWidth = bitmap.getWidth();
+        int imageHeight = bitmap.getHeight();
 
-        int left = bitmap.getWidth();
+        int[] pixels = new int[imageWidth * imageHeight];
+        bitmap.getPixels(
+            pixels,0,
+            imageWidth,0,0,
+            imageWidth,
+            imageHeight);
+        //basic for loop
+        int left = imageWidth;
         int right = -1;
-        int top = bitmap.getHeight();
-        int bottom = -1;
-
-        for (int y = 0; y < bitmap.getHeight(); y++) {
-            for (int x = 0; x < bitmap.getWidth(); x++) {
-
-                if (intensity(bitmap.getPixel(x, y)) > 30) {
-
-                    left = Math.min(left, x);
-                    right = Math.max(right, x);
-                    top = Math.min(top, y);
-                    bottom = Math.max(bottom, y);
+        int top = imageHeight;
+        int bottom = -1
+        for (int y = 0; y < imageHeight; y++) {
+            for(int x = 0; x < imageWidth; x++) {
+                int pixel = pixels[ y * imageWidth +X];
+                //find the boundarys of white space so I can crop the images so the classifier works properly
+                if(intensity(pixel) > THRESHOLD) {
+                    left = Math.min(left,x);
+                    right = Math.min(right,x);
+                    top = Math.min(top,x);
+                    bottom = Math.min(bottom,x);
+                    
                 }
             }
         }
@@ -125,9 +143,8 @@ public class mnistClass {
 
         int[] pixels = new int[28 * 28];
 
-        bitmap.getPixels(pixels, 0, 28, 0, 0, 28, 28);
-
-        ByteBuffer input = ByteBuffer.allocateDirect(28 * 28 * 4);
+        bitmap.getPixels(pixels, 0, 28, 0, 0, 28, 28); 
+        ByteBuffer input = ByteBuffer.allocateDirect( WIDTH * HEIGHT * FLOAT_SIZE);
 
         input.order(ByteOrder.nativeOrder());
 
@@ -143,7 +160,7 @@ public class mnistClass {
 
         return output[0];
     }
-
+//return the input of the best matched integer
     public int argmax(float[] results) {
 
         int max = 0;
