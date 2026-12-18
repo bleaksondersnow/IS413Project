@@ -93,7 +93,7 @@ public class Mathdstgame extends AppCompatActivity {
 
     // Generate a random question limited to additon and subtraction.
     private void createQuestion() {
-         //clearing the question -gedion
+         //clearing the question
           fpv.clear();
         boolean addition = random.nextBoolean();
 
@@ -135,7 +135,7 @@ public class Mathdstgame extends AppCompatActivity {
         }
 
         try {
-             //changes to work with the updated classifer -gedion
+             //changes to work with the updated classifer 
             Bitmap bitmap = fpv.exportToBitmap();
 
             float[] results = classifier.predict(bitmap);
