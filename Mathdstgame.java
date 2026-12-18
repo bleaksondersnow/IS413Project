@@ -30,8 +30,6 @@ public class Mathdstgame extends AppCompatActivity {
     Button nextButton;
     Button resetButton;
 
-    final int WIDTH = 28;
-    final int HEIGHT = 28;
 
     int score = 0;
     int correctAnswer;
@@ -95,7 +93,8 @@ public class Mathdstgame extends AppCompatActivity {
 
     // Generate a random question limited to additon and subtraction.
     private void createQuestion() {
-
+         //clearing the question -gedion
+          fpv.clear();
         boolean addition = random.nextBoolean();
 
         if (addition) {
@@ -123,7 +122,8 @@ public class Mathdstgame extends AppCompatActivity {
 
         feedbackText.setText("Draw the missing number.");
         nextButton.setEnabled(false);
-        predictButton.setEnabled(true);
+         // changing the predict button so that it doesnt get renabled if the model doesnt load
+        predictButton.setEnabled(classifier != null);
     }
 
     // using the classifier to recgonize the number drawn by the player, most of this was imported from Gideon especially the error handling.
@@ -135,7 +135,8 @@ public class Mathdstgame extends AppCompatActivity {
         }
 
         try {
-            Bitmap bitmap = fpv.exportToBitmap(WIDTH, HEIGHT);
+             //changes to work with the updated classifer -gedion
+            Bitmap bitmap = fpv.exportToBitmap();
 
             float[] results = classifier.predict(bitmap);
 
