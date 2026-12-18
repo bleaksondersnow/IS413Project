@@ -29,12 +29,12 @@ private static final int FLOAT_SIZE = 4;
 
 private final Interpreter interpreter;
 
-
+// errors with mnist files reading and loading
     public mnistClass(Context context) throws IOException {
         interpreter = new Interpreter(
                 loadModel(context));
     }
-
+//closes file resources in case of exception
     private MappedByteBuffer loadModel(Context context)
             throws IOException {
 
@@ -83,7 +83,7 @@ private final Interpreter interpreter;
                 }
             }
         }
-
+//stops from cropping empty image
         if (right < left || bottom < top) {
             throw new IllegalArgumentException("Draw a digit first");
         }
@@ -100,7 +100,7 @@ private final Interpreter interpreter;
         cropped.getWidth(),
         cropped.getHeight()
         );
-
+// stop the bitmath width and height from being 0 after resizing 
         int width = Math.max(1,
                 Math.round(cropped.getWidth() * scale));
 
@@ -173,7 +173,7 @@ private final Interpreter interpreter;
 
         return max;
     }
-
+//releases the tensorflow resources
     public void close() {
         interpreter.close();
     }
