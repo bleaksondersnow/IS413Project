@@ -76,10 +76,10 @@ private final Interpreter interpreter;
                 //find the boundarys of white space so I can crop the images so the classifier works properly
                 if(intensity(pixel) > THRESHOLD) {
                     left = Math.min(left,x);
-                    right = Math.min(right,x);
+                    right = Math.max(right,x);
                     top = Math.min(top,y);
-                    bottom = Math.min(bottom,y);
-                    
+                    bottom = Math.max(bottom,y);
+                
                 }
             }
         }
