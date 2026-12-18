@@ -69,10 +69,10 @@ private final Interpreter interpreter;
         int left = imageWidth;
         int right = -1;
         int top = imageHeight;
-        int bottom = -1
+        int bottom = -1;
         for (int y = 0; y < imageHeight; y++) {
             for(int x = 0; x < imageWidth; x++) {
-                int pixel = pixels[ y * imageWidth +X];
+                int pixel = pixels[ y * imageWidth +x];
                 //find the boundarys of white space so I can crop the images so the classifier works properly
                 if(intensity(pixel) > THRESHOLD) {
                     left = Math.min(left,x);
