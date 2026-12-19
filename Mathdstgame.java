@@ -8,6 +8,8 @@ import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
+import android.util.Log;
+import android.content.Intent;
 
 import androidx.appcompat.app.AppCompatActivity;
 
@@ -29,6 +31,7 @@ public class Mathdstgame extends AppCompatActivity {
     Button predictButton;
     Button nextButton;
     Button resetButton;
+     Button cifarButton;
 
 
     int score = 0;
@@ -51,6 +54,7 @@ public class Mathdstgame extends AppCompatActivity {
         predictButton = findViewById(R.id.predictButton);
         nextButton = findViewById(R.id.nextQButton);
         resetButton = findViewById(R.id.resetButton);
+        cifarButton = findViewById(R.id.cifarButton); 
 
         // Seting up the pen
         Paint paint = new Paint();
@@ -89,7 +93,17 @@ public class Mathdstgame extends AppCompatActivity {
         questionText.post(() -> {
             createQuestion();
         });
+              cifarButton.setOnClickListener(view -> {
+
+            Intent intent = new Intent(
+                    Mathdstgame.this,
+                    CifarActivity.class
+            );
+
+            startActivity(intent);
+        });
     }
+    
 
     // Generate a random question limited to additon and subtraction.
     private void createQuestion() {
